@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Timeline - Compact Floating Version</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            color: #37352f;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; cursor: grab; }
+        .hide-scrollbar:active { cursor: grabbing; }
+
+        /* 中心轴线 */
+        .center-line {
+            position: absolute;
+            top: 50%;
+            height: 2px;
+            background: #e2e8f0;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        /* 时间刻度标签 */
+        .year-text {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+            background: white;
+            padding: 1px 4px;
+            border-radius: 4px;
+            z-index: 20;
+            border: 1px solid #f1f5f9;
+        }
+
+        /* 连接线 (气球绳) */
+        .balloon-string {
+            position: absolute;
+            width: 1px;
+            background-color: #cbd5e1;
+            z-index: 5;
+        }
+
+        /* 漂浮动画 */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 箭头工作块 */
+        .work-arrow {
+            position: absolute;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 13px 4px 4px 13px;
+            clip-path: polygon(0% 0%, calc(100% - 6px) 0%, 100% 50%, calc(100% - 6px) 100%, 0% 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 10;
+            white-space: nowrap;
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        .work-arrow:nth-child(even) { animation-delay: 1s; }
+        .work-arrow:nth-child(3n) { animation-delay: 2.5s; }
+
+        .work-arrow:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 渐变样式 */
+        .ft-arrow { color: white; border: none; }
+        .ft-gradient-1 { background: linear-gradient(90deg, #3a6b51 0%, rgba(58, 107, 81, 0.6) 100%); }
+        .ft-gradient-2 { background: linear-gradient(90deg, #4b4e6d 0%, rgba(75, 78, 109, 0.6) 100%); }
+        .ft-gradient-3 { background: linear-gradient(90deg, #8b5cf6 0%, rgba(139, 92, 246, 0.6) 100%); }
+        .ft-gradient-4 { background: linear-gradient(90deg, #ff5a5f 0%, rgba(255, 90, 95, 0.6) 100%); }
+        .ft-gradient-5 { background: linear-gradient(90deg, #FE2C55 0%, rgba(254, 44, 85, 0.6) 100%); }
+        .ft-gradient-6 { background: linear-gradient(90deg, #0d9488 0%, rgba(13, 148, 136, 0.6) 100%); }
+        
+        .highlight-gradient {
+            background: linear-gradient(90deg, #f59e0b 0%, rgba(245, 158, 11, 0.6) 100%) !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        .pt-arrow { 
+            background: rgba(248, 250, 252, 0.9) !important; 
+            border: 1px dashed #cbd5e1; 
+            color: #475569;
+            box-sizing: border-box;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: #1e293b;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 9px;
+            width: 170px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 200;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .work-arrow:hover + .tooltip { opacity: 1; }
+    </style>
+</head>
+<body class="h-screen flex items-center">
+
+    <div id="timeline-container" class="relative w-full h-[320px] overflow-x-auto hide-scrollbar select-none">
+        
+        <!-- 1 year = 90px -->
+        <div id="timeline-grid" class="relative h-full" style="width: 1300px;">
+            <div id="line" class="center-line"></div>
+            <div id="markers-container"></div>
+
+            <div class="relative w-full h-full">
+                
+                <!-- === ABOVE AXIS === -->
+
+                <!-- Bartender FT (2014) -->
+                <div class="balloon-string" style="left: 80px; top: calc(50% - 35px); height: 35px;"></div>
+                <div class="work-arrow ft-arrow ft-gradient-1" style="left: 80px; width: 135px; top: calc(50% - 61px);">
+                    Bartender
+                </div>
+                <div class="tooltip" style="left: 80px; top: calc(50% - 95px);">
+                    <strong>Bartender (FT)</strong><br>Mid 2014 - 2015.
+                </div>
+
+                <!-- Freelancing Writer (2017-2023) -->
+                <div class="balloon-string" style="left: 350px; top: calc(50% - 35px); height: 35px;"></div>
+                <div class="work-arrow ft-arrow ft-gradient-2" style="left: 350px; width: 540px; top: calc(50% - 61px);">
+                    Freelancing Writer
+                </div>
+                <div class="tooltip" style="left: 350px; top: calc(50% - 95px);">
+                    <strong>Freelancing Writer (FT)</strong><br>2017 - 2023.
+                </div>
+
+                <!-- Education Consulting (2020-2025) -->
+                <div class="balloon-string" style="left: 620px; top: calc(50% - 12px); height: 12px;"></div>
+                <div class="work-arrow ft-arrow ft-gradient-3" style="left: 620px; width: 450px; top: calc(50% - 38px);">
+                    Education Consulting
+                </div>
+                <div class="tooltip" style="left: 620px; top: calc(50% - 72px);">
+                    <strong>Independent Admissions Strategist</strong><br>2020 - 2025. Study abroad consulting studio.
+                </div>
+
+                <!-- Airbnb Host (2025) -->
+                <div class="balloon-string" style="left: 1070px; top: calc(50% - 12px); height: 12px;"></div>
+                <div class="work-arrow ft-arrow ft-gradient-4" style="left: 1070px; width: 90px; top: calc(50% - 38px);">
+                    Airbnb
+                </div>
+                <div class="tooltip" style="left: 1070px; top: calc(50% - 72px);">
+                    <strong>Airbnb Host</strong><br>2025 - Present.
+                </div>
+
+
+                <!-- === BELOW AXIS === -->
+
+                <!-- Bartender PT 1 (2015.5) -->
+                <div class="balloon-string" style="left: 215px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow pt-arrow" style="left: 215px; width: 90px; top: calc(50% + 12px);">
+                    PT Bartender
+                </div>
+                <div class="tooltip" style="left: 215px; top: calc(50% + 45px);">
+                    <strong>Bartender (PT)</strong><br>2015 - 2016.
+                </div>
+
+                <!-- Assistant (Mid 2016 - 2018) -->
+                <div class="balloon-string" style="left: 305px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow pt-arrow" style="left: 305px; width: 135px; top: calc(50% + 12px); border-color: #3b82f6; color: #1d4ed8;">
+                    Assistant
+                </div>
+                <div class="tooltip" style="left: 305px; top: calc(50% + 45px);">
+                    <strong>Personal Assistant</strong><br>Mid 2016 - 2018.
+                </div>
+
+                <!-- Magazine -->
+                <div class="balloon-string" style="left: 530px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow highlight-gradient" style="left: 530px; width: 90px; top: calc(50% + 12px);">
+                    Magazine
+                </div>
+                <div class="tooltip" style="left: 530px; top: calc(50% + 45px);">
+                    <strong>Independent Magazine</strong><br>Key Creative Project.
+                </div>
+
+                <!-- Remote PA (2020 - 2023) -->
+                <div class="balloon-string" style="left: 620px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow pt-arrow" style="left: 620px; width: 270px; top: calc(50% + 12px); border-color: #06b6d4; color: #0891b2;">
+                    Remote PA
+                </div>
+                <div class="tooltip" style="left: 620px; top: calc(50% + 45px);">
+                    <strong>Remote Assistant</strong><br>2020 - 2023.
+                </div>
+
+                <!-- Douyin Ops (2020 - 2024) -->
+                <div class="balloon-string" style="left: 620px; top: 50%; height: 42px;"></div>
+                <div class="work-arrow ft-arrow ft-gradient-5" style="left: 620px; width: 360px; top: calc(50% + 42px);">
+                    Douyin Ops
+                </div>
+                <div class="tooltip" style="left: 620px; top: calc(50% + 75px);">
+                    <strong>Douyin Ops & Content Strategy</strong><br>2020 - 2024.
+                </div>
+
+                <!-- Community & CRM (2024 - Mid 2025) -->
+                <div class="balloon-string" style="left: 980px; top: 50%; height: 80px;"></div>
+                <div class="work-arrow ft-arrow ft-gradient-6" style="left: 980px; width: 135px; top: calc(50% + 80px);">
+                    Community & CRM
+                </div>
+                <div class="tooltip" style="left: 980px; top: calc(50% + 115px);">
+                    <strong>Community & CRM Operations</strong><br>2024 - 2025. Livestream ops & client relations.
+                </div>
+
+                <!-- Bartender PT 2 (2025) -->
+                <div class="balloon-string" style="left: 1070px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow pt-arrow" style="left: 1070px; width: 90px; top: calc(50% + 12px);">
+                    PT Bartender
+                </div>
+                <div class="tooltip" style="left: 1070px; top: calc(50% + 45px);">
+                    <strong>Bartender (PT)</strong><br>2025 - Present.
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('timeline-container');
+        const markersContainer = document.getElementById('markers-container');
+        const line = document.getElementById('line');
+        const startYear = 2014;
+        const endYear = 2026;
+        const pixelsPerYear = 90;
+
+        const totalWidth = (endYear - startYear) * pixelsPerYear + 180;
+        document.getElementById('timeline-grid').style.width = totalWidth + 'px';
+        line.style.width = totalWidth + 'px';
+
+        for (let year = startYear; year <= endYear; year++) {
+            const leftPosition = (year - startYear) * pixelsPerYear + 80;
+            const label = document.createElement('div');
+            label.className = 'year-text';
+            label.style.left = leftPosition + 'px';
+            label.innerText = year;
+            markersContainer.appendChild(label);
+        }
+
+        let isDown = false;
+        let startX, scrollLeft;
+        container.addEventListener('mousedown', (e) => {
+            isDown = true;
+            container.style.cursor = 'grabbing';
+            startX = e.pageX - container.offsetLeft;
+            scrollLeft = container.scrollLeft;
+        });
+        container.addEventListener('mouseleave', () => { isDown = false; });
+        container.addEventListener('mouseup', () => { isDown = false; });
+        container.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - container.offsetLeft;
+            const walk = (x - startX) * 2;
+            container.scrollLeft = scrollLeft - walk;
+        });
+
+        window.onload = () => { container.scrollLeft = 800; }
+    </script>
+</body>
+</html>
