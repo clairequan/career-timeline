@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-        
+
         body {
             background-color: #ffffff;
             font-family: 'Inter', sans-serif;
@@ -18,7 +18,6 @@
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; cursor: grab; }
         .hide-scrollbar:active { cursor: grabbing; }
 
-        /* 中心轴线 */
         .center-line {
             position: absolute;
             top: 50%;
@@ -28,7 +27,6 @@
             z-index: 1;
         }
 
-        /* 时间刻度标签 */
         .year-text {
             position: absolute;
             top: 50%;
@@ -43,7 +41,6 @@
             border: 1px solid #f1f5f9;
         }
 
-        /* 连接线 (气球绳) */
         .balloon-string {
             position: absolute;
             width: 1px;
@@ -51,14 +48,12 @@
             z-index: 5;
         }
 
-        /* 漂浮动画 */
         @keyframes floating {
             0% { transform: translateY(0px); }
             50% { transform: translateY(-3px); }
             100% { transform: translateY(0px); }
         }
 
-        /* 箭头工作块 */
         .work-arrow {
             position: absolute;
             height: 26px;
@@ -75,7 +70,7 @@
             white-space: nowrap;
             animation: floating 6s ease-in-out infinite;
         }
-        
+
         .work-arrow:nth-child(even) { animation-delay: 1s; }
         .work-arrow:nth-child(3n) { animation-delay: 2.5s; }
 
@@ -86,26 +81,45 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
-        /* 渐变样式 */
-        .ft-arrow { color: white; border: none; }
-        .ft-gradient-1 { background: linear-gradient(90deg, #3a6b51 0%, rgba(58, 107, 81, 0.6) 100%); }
-        .ft-gradient-2 { background: linear-gradient(90deg, #4b4e6d 0%, rgba(75, 78, 109, 0.6) 100%); }
-        .ft-gradient-3 { background: linear-gradient(90deg, #8b5cf6 0%, rgba(139, 92, 246, 0.6) 100%); }
-        .ft-gradient-4 { background: linear-gradient(90deg, #ff5a5f 0%, rgba(255, 90, 95, 0.6) 100%); }
-        .ft-gradient-5 { background: linear-gradient(90deg, #FE2C55 0%, rgba(254, 44, 85, 0.6) 100%); }
-        .ft-gradient-6 { background: linear-gradient(90deg, #0d9488 0%, rgba(13, 148, 136, 0.6) 100%); }
-        
-        .highlight-gradient {
-            background: linear-gradient(90deg, #f59e0b 0%, rgba(245, 158, 11, 0.6) 100%) !important;
-            color: white !important;
-            border: none !important;
+        /* ===== PRIMARY LINE: Personal Assistant ===== */
+        /* Deepest, most saturated color on the board. Taller bar, sits closest to the axis
+           so the eye lands on it first. This is the one throughline the viewer should remember. */
+        .primary-arrow {
+            color: white;
+            border: none;
+            height: 34px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(30, 41, 59, 0.25);
+        }
+        .primary-gradient {
+            background: linear-gradient(90deg, #1e2a4a 0%, #33467a 100%);
         }
 
-        .pt-arrow { 
-            background: rgba(248, 250, 252, 0.9) !important; 
-            border: 1px dashed #cbd5e1; 
+        /* ===== SECONDARY LINES: everything else ===== */
+        /* Uniform, low-saturation slate grey so nothing competes with the primary line.
+           Differentiated only by a thin left border accent, not by hue. */
+        .secondary-arrow {
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            border-left: 4px solid #cbd5e1;
+            border-radius: 4px 4px 4px 4px;
+            clip-path: none;
+            font-weight: 600;
+        }
+        .secondary-arrow:hover {
+            background: #e2e8f0;
             color: #475569;
+        }
+
+        .pt-arrow {
+            background: rgba(248, 250, 252, 0.9) !important;
+            border: 1px dashed #cbd5e1;
+            color: #94a3b8;
             box-sizing: border-box;
+            font-size: 9px;
+            height: 22px;
         }
 
         .tooltip {
@@ -115,7 +129,7 @@
             padding: 6px 10px;
             border-radius: 4px;
             font-size: 9px;
-            width: 170px;
+            width: 180px;
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.2s;
@@ -123,124 +137,133 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
         .work-arrow:hover + .tooltip { opacity: 1; }
+
+        .caption-line {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #94a3b8;
+            font-style: italic;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body class="h-screen flex items-center">
 
     <div id="timeline-container" class="relative w-full h-[320px] overflow-x-auto hide-scrollbar select-none">
-        
+
         <!-- 1 year = 90px -->
         <div id="timeline-grid" class="relative h-full" style="width: 1300px;">
             <div id="line" class="center-line"></div>
             <div id="markers-container"></div>
 
             <div class="relative w-full h-full">
-                
-                <!-- === ABOVE AXIS === -->
+
+                <!-- =========================================================
+                     PRIMARY LINE — Personal Assistant, one continuous bar.
+                     NOTE: dates below assume 2018–Present per resume. If the
+                     real history has a gap (e.g. 2018–2020 doing something
+                     else), tell Claude the real range and this gets corrected —
+                     do not let this contradict the resume.
+                     ========================================================= -->
+                <div class="balloon-string" style="left: 305px; top: calc(50% - 39px); height: 39px;"></div>
+                <div class="work-arrow primary-arrow primary-gradient" style="left: 305px; width: 875px; top: calc(50% - 65px);">
+                    Freelance Personal Assistant — Multiple Private Clients
+                </div>
+                <div class="tooltip" style="left: 305px; top: calc(50% - 99px);">
+                    <strong>Freelance Personal Assistant</strong><br>2018 – Present. Ongoing, multi-client freelance practice — confidential HNW support, relocation, medical/legal coordination across a rotating client base.
+                </div>
+
+                <!-- === ABOVE AXIS, secondary === -->
 
                 <!-- Bartender FT (2014) -->
-                <div class="balloon-string" style="left: 80px; top: calc(50% - 35px); height: 35px;"></div>
-                <div class="work-arrow ft-arrow ft-gradient-1" style="left: 80px; width: 135px; top: calc(50% - 61px);">
-                    Bartender
+                <div class="balloon-string" style="left: 80px; top: calc(50% - 22px); height: 22px;"></div>
+                <div class="work-arrow ft-arrow secondary-arrow" style="left: 80px; width: 135px; top: calc(50% - 48px);">
+                    Bartender (FT)
                 </div>
-                <div class="tooltip" style="left: 80px; top: calc(50% - 95px);">
+                <div class="tooltip" style="left: 80px; top: calc(50% - 78px);">
                     <strong>Bartender (FT)</strong><br>Mid 2014 - 2015.
                 </div>
 
-                <!-- Freelancing Writer (2017-2023) -->
-                <div class="balloon-string" style="left: 350px; top: calc(50% - 35px); height: 35px;"></div>
-                <div class="work-arrow ft-arrow ft-gradient-2" style="left: 350px; width: 540px; top: calc(50% - 61px);">
-                    Freelancing Writer
-                </div>
-                <div class="tooltip" style="left: 350px; top: calc(50% - 95px);">
-                    <strong>Freelancing Writer (FT)</strong><br>2017 - 2023.
-                </div>
-
                 <!-- Education Consulting (2020-2025) -->
-                <div class="balloon-string" style="left: 620px; top: calc(50% - 12px); height: 12px;"></div>
-                <div class="work-arrow ft-arrow ft-gradient-3" style="left: 620px; width: 450px; top: calc(50% - 38px);">
-                    Education Consulting
+                <div class="balloon-string" style="left: 620px; top: calc(50% - 22px); height: 22px;"></div>
+                <div class="work-arrow secondary-arrow" style="left: 620px; width: 450px; top: calc(50% - 48px);">
+                    Education Consulting (Founder)
                 </div>
-                <div class="tooltip" style="left: 620px; top: calc(50% - 72px);">
+                <div class="tooltip" style="left: 620px; top: calc(50% - 78px);">
                     <strong>Independent Admissions Strategist</strong><br>2020 - 2025. Study abroad consulting studio.
                 </div>
 
                 <!-- Airbnb Host (2025) -->
-                <div class="balloon-string" style="left: 1070px; top: calc(50% - 12px); height: 12px;"></div>
-                <div class="work-arrow ft-arrow ft-gradient-4" style="left: 1070px; width: 90px; top: calc(50% - 38px);">
+                <div class="balloon-string" style="left: 1070px; top: calc(50% - 22px); height: 22px;"></div>
+                <div class="work-arrow secondary-arrow" style="left: 1070px; width: 90px; top: calc(50% - 48px);">
                     Airbnb
                 </div>
-                <div class="tooltip" style="left: 1070px; top: calc(50% - 72px);">
+                <div class="tooltip" style="left: 1070px; top: calc(50% - 78px);">
                     <strong>Airbnb Host</strong><br>2025 - Present.
                 </div>
 
-
-                <!-- === BELOW AXIS === -->
+                <!-- === BELOW AXIS, secondary === -->
 
                 <!-- Bartender PT 1 (2015.5) -->
                 <div class="balloon-string" style="left: 215px; top: 50%; height: 12px;"></div>
                 <div class="work-arrow pt-arrow" style="left: 215px; width: 90px; top: calc(50% + 12px);">
                     PT Bartender
                 </div>
-                <div class="tooltip" style="left: 215px; top: calc(50% + 45px);">
+                <div class="tooltip" style="left: 215px; top: calc(50% + 42px);">
                     <strong>Bartender (PT)</strong><br>2015 - 2016.
                 </div>
 
-                <!-- Assistant (Mid 2016 - 2018) -->
-                <div class="balloon-string" style="left: 305px; top: 50%; height: 12px;"></div>
-                <div class="work-arrow pt-arrow" style="left: 305px; width: 135px; top: calc(50% + 12px); border-color: #3b82f6; color: #1d4ed8;">
-                    Assistant
+                <!-- Freelancing Writer (2017-2023) -->
+                <div class="balloon-string" style="left: 350px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow secondary-arrow" style="left: 350px; width: 540px; top: calc(50% + 12px);">
+                    Freelancing Writer
                 </div>
-                <div class="tooltip" style="left: 305px; top: calc(50% + 45px);">
-                    <strong>Personal Assistant</strong><br>Mid 2016 - 2018.
+                <div class="tooltip" style="left: 350px; top: calc(50% + 46px);">
+                    <strong>Freelancing Writer</strong><br>2017 - 2023.
                 </div>
 
                 <!-- Magazine -->
-                <div class="balloon-string" style="left: 530px; top: 50%; height: 12px;"></div>
-                <div class="work-arrow highlight-gradient" style="left: 530px; width: 90px; top: calc(50% + 12px);">
+                <div class="balloon-string" style="left: 530px; top: 50%; height: 46px;"></div>
+                <div class="work-arrow secondary-arrow" style="left: 530px; width: 90px; top: calc(50% + 46px);">
                     Magazine
                 </div>
-                <div class="tooltip" style="left: 530px; top: calc(50% + 45px);">
-                    <strong>Independent Magazine</strong><br>Key Creative Project.
-                </div>
-
-                <!-- Remote PA (2020 - 2023) -->
-                <div class="balloon-string" style="left: 620px; top: 50%; height: 12px;"></div>
-                <div class="work-arrow pt-arrow" style="left: 620px; width: 270px; top: calc(50% + 12px); border-color: #06b6d4; color: #0891b2;">
-                    Remote PA
-                </div>
-                <div class="tooltip" style="left: 620px; top: calc(50% + 45px);">
-                    <strong>Remote Assistant</strong><br>2020 - 2023.
+                <div class="tooltip" style="left: 530px; top: calc(50% + 80px);">
+                    <strong>Independent Magazine</strong><br>Co-founded & edited. Key creative project.
                 </div>
 
                 <!-- Douyin Ops (2020 - 2024) -->
-                <div class="balloon-string" style="left: 620px; top: 50%; height: 42px;"></div>
-                <div class="work-arrow ft-arrow ft-gradient-5" style="left: 620px; width: 360px; top: calc(50% + 42px);">
+                <div class="balloon-string" style="left: 620px; top: 50%; height: 46px;"></div>
+                <div class="work-arrow secondary-arrow" style="left: 620px; width: 360px; top: calc(50% + 46px);">
                     Douyin Ops
                 </div>
-                <div class="tooltip" style="left: 620px; top: calc(50% + 75px);">
+                <div class="tooltip" style="left: 620px; top: calc(50% + 80px);">
                     <strong>Douyin Ops & Content Strategy</strong><br>2020 - 2024.
                 </div>
 
                 <!-- Community & CRM (2024 - Mid 2025) -->
-                <div class="balloon-string" style="left: 980px; top: 50%; height: 80px;"></div>
-                <div class="work-arrow ft-arrow ft-gradient-6" style="left: 980px; width: 135px; top: calc(50% + 80px);">
+                <div class="balloon-string" style="left: 980px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow secondary-arrow" style="left: 980px; width: 135px; top: calc(50% + 12px);">
                     Community & CRM
                 </div>
-                <div class="tooltip" style="left: 980px; top: calc(50% + 115px);">
+                <div class="tooltip" style="left: 980px; top: calc(50% + 46px);">
                     <strong>Community & CRM Operations</strong><br>2024 - 2025. Livestream ops & client relations.
                 </div>
 
                 <!-- Bartender PT 2 (2025) -->
-                <div class="balloon-string" style="left: 1070px; top: 50%; height: 12px;"></div>
-                <div class="work-arrow pt-arrow" style="left: 1070px; width: 90px; top: calc(50% + 12px);">
+                <div class="balloon-string" style="left: 1160px; top: 50%; height: 12px;"></div>
+                <div class="work-arrow pt-arrow" style="left: 1160px; width: 90px; top: calc(50% + 12px);">
                     PT Bartender
                 </div>
-                <div class="tooltip" style="left: 1070px; top: calc(50% + 45px);">
+                <div class="tooltip" style="left: 1160px; top: calc(50% + 42px);">
                     <strong>Bartender (PT)</strong><br>2025 - Present.
                 </div>
 
             </div>
+
+            <div class="caption-line">One throughline across every chapter: people have trusted me with what matters most, without supervision, for 7+ years.</div>
         </div>
     </div>
 
@@ -283,7 +306,7 @@
             container.scrollLeft = scrollLeft - walk;
         });
 
-        window.onload = () => { container.scrollLeft = 800; }
+        window.onload = () => { container.scrollLeft = 500; }
     </script>
 </body>
 </html>
